@@ -96,3 +96,17 @@ Dev (794 rows), best alpha=1.0: accuracy 0.665, macro F1 0.423
 **2026-12-18. Metrics via scikit-learn** (`eval/metrics.py`, shared by every system). Unparseable or
 unknown LLM outputs map to "invalid": wrong for accuracy and recall, excluded from the macro F1 label set,
 reported as valid_json_rate and as an extra "invalid" column in the confusion matrix.
+
+**2026-12-18. LLM eval harness.** `eval/prompts.py` (one system prompt shared by zero-shot, few-shot,
+fine-tuning and serving; few-shot = 2 train examples per class as prior chat turns, seed 0),
+`eval/parse.py` (first JSON object, "sentiment" must be a known label, else invalid),
+`eval/llm_eval.py` (Transformers, fp16 on T4, greedy, left padding, `enable_thinking=False`,
+max 16 new tokens), `notebooks/eval_baselines.ipynb` (Colab). Verified locally: Qwen3 chat template
+supports `enable_thinking` (transformers 5.27.1); `dtype` replaces deprecated `torch_dtype`.
+
+**2026-12-18. Base model changed: Qwen3-1.7B -> Qwen3-4B** (Apache 2.0, ungated; config fetched from HF).
+Reason: a model size where QLoRA's memory saving matters. 4.02B params, 36 layers, 8 KV heads, head_dim 128,
+tied embeddings. fp16 weights ~8.0 GB (baselines fit a 16 GB T4); QLoRA 4-bit base ~2.7 GB (embeddings stay 16-bit).
+KV cache: 2 x 36 x 8 x 128 x 2 bytes = 144 KiB per token. Tokenizer is byte-identical to Qwen3-1.7B, so token
+stats and max_seq_len 256 are unchanged. Stage 5 plan: QLoRA (NF4 base + 16-bit LoRA adapters).
+Trade-off: about 2.3x slower than 1.7B for eval, training and serving.

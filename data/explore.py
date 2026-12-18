@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from common import LABELS, SPLITS, normalize
 from common import read_raw as read
 
-TOKENIZER = "Qwen/Qwen3-1.7B"
+TOKENIZER = "Qwen/Qwen3-4B"  # same tokenizer as Qwen3-1.7B
 
 
 def pct(n: int, total: int) -> str:

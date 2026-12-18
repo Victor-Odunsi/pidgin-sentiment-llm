@@ -1,6 +1,6 @@
 # Nigerian Pidgin sentiment with a fine-tuned small LLM
 
-A learning project: QLoRA fine-tuning of Qwen3-1.7B to classify Nigerian Pidgin tweets as
+A learning project: QLoRA fine-tuning of Qwen3-4B to classify Nigerian Pidgin tweets as
 positive, negative or neutral with structured JSON output, served with vLLM behind a FastAPI
 gateway on AWS, and benchmarked for quality and serving performance.
 
@@ -26,4 +26,4 @@ uv run pytest
 
 ## Licence
 
-Code: Apache 2.0. Data: see the dataset's own licence (CC BY 4.0). Base model: Qwen3-1.7B (Apache 2.0).
+Code: Apache 2.0. Data: see the dataset's own licence (CC BY 4.0). Base model: Qwen3-4B (Apache 2.0).

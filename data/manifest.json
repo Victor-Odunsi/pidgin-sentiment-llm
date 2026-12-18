@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/afrisenti-semeval/afrisent-semeval-2023",
+  "commit": "5aec3cfcf87b59f885e98641f72e52182776429d",
+  "license": "CC BY 4.0",
+  "files": {
+    "train": {
+      "url": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/5aec3cfcf87b59f885e98641f72e52182776429d/SubtaskA/train/pcm_train.tsv",
+      "file": "raw/pcm_train.tsv",
+      "rows": 5121,
+      "sha256": "178067ec13536940804c3fa37c326287ab8f3caa6d4766c8d6f4a16a7863dfb5"
+    },
+    "dev": {
+      "url": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/5aec3cfcf87b59f885e98641f72e52182776429d/SubtaskA/dev/pcm_dev.tsv",
+      "file": "raw/pcm_dev.tsv",
+      "rows": 1281,
+      "sha256": "4068829920965d520343c8921008b7beefa59563a929e41a8eaf2aa2681d1d1d"
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/afrisenti-semeval/afrisent-semeval-2023/5aec3cfcf87b59f885e98641f72e52182776429d/SubtaskA/test/pcm_test.tsv",
+      "file": "raw/pcm_test.tsv",
+      "rows": 4154,
+      "sha256": "3dbc11358da8698275fb3ea344d16e03dca24ec43e7f7c344676f678262877dc"
+    }
+  }
+}

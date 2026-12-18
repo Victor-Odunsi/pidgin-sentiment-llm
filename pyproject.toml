@@ -1,0 +1,36 @@
+[project]
+name = "naija-pidgin-sentiment"
+version = "0.1.0"
+description = "QLoRA fine-tuning and vLLM serving of a small LLM for Nigerian Pidgin sentiment classification with JSON output."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+# Dependency groups are added stage by stage (eval, serve, bench) as we need them.
+[dependency-groups]
+data = [
+    "httpx",
+    "pandas",
+    "transformers",  # tokenizer only, for token length stats
+]
+dev = [
+    "ipykernel",
+    "jupyterlab",
+    "pytest",
+    "ruff",
+]
+eval = [
+    "scikit-learn>=1.10.0",
+]
+
+[tool.uv]
+default-groups = ["data", "dev", "eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["finetuning.ipynb"]  # personal scratch notebook

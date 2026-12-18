@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# data (scripts are committed, data is not)
+data/raw/
+data/processed/
+
+# training and eval outputs
+outputs/
+wandb/
+*.safetensors
+*.bin
+*.gguf
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
+
+# personal scratch notebook
+finetuning.ipynb

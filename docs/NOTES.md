@@ -110,3 +110,23 @@ tied embeddings. fp16 weights ~8.0 GB (baselines fit a 16 GB T4); QLoRA 4-bit ba
 KV cache: 2 x 36 x 8 x 128 x 2 bytes = 144 KiB per token. Tokenizer is byte-identical to Qwen3-1.7B, so token
 stats and max_seq_len 256 are unchanged. Stage 5 plan: QLoRA (NF4 base + 16-bit LoRA adapters).
 Trade-off: about 2.3x slower than 1.7B for eval, training and serving.
+
+**2026-12-21. Stage 3 results: prompted baselines on dev (794 rows, Colab T4, fp16, greedy).**
+
+| system | accuracy | macro F1 | F1 neg | F1 pos | F1 neu | valid JSON | ex/s |
+|---|---|---|---|---|---|---|---|
+| TF-IDF + logreg | 0.665 | 0.423 | 0.751 | 0.519 | 0.000 | 1.00 | n/a |
+| Qwen3-4B zero-shot | 0.572 | 0.405 | 0.743 | 0.436 | 0.037 | 1.00 | 11.96 |
+| Qwen3-4B few-shot (6) | 0.520 | 0.356 | 0.735 | 0.303 | 0.029 | 1.00 | 4.64 |
+
+Findings:
+- Format is not the problem: 100% valid JSON for both prompts.
+- Both prompted LLMs score below TF-IDF. Main cause: label-convention mismatch, not Pidgin understanding.
+  The annotators almost never used neutral (1.9% of dev), but the model predicts neutral for 26% (zero-shot)
+  and 34% (few-shot) of tweets; neutral precision is about 2%. Spot checks: many of those tweets are arguably
+  neutral (ads, plain statements), and several "positive" gold labels read as negative (label noise).
+- Few-shot is worse and 2.6x slower: 2 of 6 examples are neutral (33% vs 1.4% in train), which pushes the
+  model toward neutral and away from positive (positive recall 0.32 -> 0.19).
+- Fine-tuning's job here is to learn the annotators' label convention and class priors.
+- Caveat: dev has only 15 neutral tweets, and test has 10.4% neutral, so we will not tune prompts to suppress
+  neutral based on dev. Metrics JSON committed under results/dev/; predictions (IDs only) in outputs/.

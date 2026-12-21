@@ -1,0 +1,63 @@
+{
+  "system": "tfidf_logreg",
+  "best_alpha": 1.0,
+  "dev": {
+    "n": 794,
+    "accuracy": 0.665,
+    "macro_f1": 0.4232,
+    "valid_json_rate": 1.0,
+    "per_class": {
+      "negative": {
+        "precision": 0.7471,
+        "recall": 0.7544,
+        "f1": 0.7507,
+        "support": 517
+      },
+      "positive": {
+        "precision": 0.5111,
+        "recall": 0.5267,
+        "f1": 0.5188,
+        "support": 262
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 15
+      }
+    },
+    "confusion": {
+      "rows_true": [
+        "negative",
+        "positive",
+        "neutral"
+      ],
+      "cols_pred": [
+        "negative",
+        "positive",
+        "neutral",
+        "invalid"
+      ],
+      "matrix": [
+        [
+          390,
+          127,
+          0,
+          0
+        ],
+        [
+          122,
+          138,
+          2,
+          0
+        ],
+        [
+          10,
+          5,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

@@ -130,3 +130,14 @@ Findings:
 - Fine-tuning's job here is to learn the annotators' label convention and class priors.
 - Caveat: dev has only 15 neutral tweets, and test has 10.4% neutral, so we will not tune prompts to suppress
   neutral based on dev. Metrics JSON committed under results/dev/; predictions (IDs only) in outputs/.
+
+### 2026-12-23: Stage 5 training data and config
+- Format: TRL prompt-completion. `prompt` = the zero-shot eval messages, `completion` = the JSON answer, so
+  loss falls only on the answer. Per-example `chat_template_kwargs = {"enable_thinking": false}` puts Qwen3's
+  empty think block in the prompt, so training text equals the inference prompt (checked by a test).
+- Neutral oversampled 8x in train only (52 -> 416 rows, 10.3%); train 4,022 rows. Dev unchanged (eval loss).
+  Script: `train/format_sft.py`.
+- Starting config (experimental): QLoRA NF4 + double quant, fp16 compute; LoRA r=16, alpha=32, dropout 0.05,
+  all linear layers; lr 2e-4 cosine, warmup 5%; 2 epochs; batch 8 x accum 2; max_length 256.
+- Verified API (TRL 1.20.0, PEFT 0.22.0): `max_length` (no `max_seq_length`), `warmup_steps` float < 1 is a
+  ratio (no `warmup_ratio`), no `SFTConfig.chat_template_kwargs` (per-example column instead).

@@ -23,6 +23,10 @@ dev = [
 eval = [
     "scikit-learn>=1.10.0",
 ]
+train = [
+    "peft>=0.22.0",
+    "trl>=1.20.0",
+]
 
 [tool.uv]
 default-groups = ["data", "dev", "eval"]

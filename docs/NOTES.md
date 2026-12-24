@@ -141,3 +141,19 @@ Findings:
   all linear layers; lr 2e-4 cosine, warmup 5%; 2 epochs; batch 8 x accum 2; max_length 256.
 - Verified API (TRL 1.20.0, PEFT 0.22.0): `max_length` (no `max_seq_length`), `warmup_steps` float < 1 is a
   ratio (no `warmup_ratio`), no `SFTConfig.chat_template_kwargs` (per-example column instead).
+
+### 2026-12-24: Stage 5 run 1 (qwen3_4b_qlora_r16) on dev
+| system | acc | macro F1 | F1 neg | F1 pos | F1 neu | valid JSON | ex/s |
+|---|---|---|---|---|---|---|---|
+| TF-IDF + logreg | 0.665 | 0.423 | 0.751 | 0.519 | 0.000 | 1.00 | n/a |
+| Qwen3-4B zero-shot | 0.572 | 0.405 | 0.743 | 0.436 | 0.037 | 1.00 | 11.96 |
+| Qwen3-4B QLoRA r16 | 0.723 | 0.465 | 0.795 | 0.599 | 0.000 | 1.00 | 6.58 |
+
+- Fine-tuning beats both baselines: +15 pts accuracy over zero-shot, +5.8 pts accuracy and +4.2 pts macro F1
+  over TF-IDF. Valid JSON stays 100%.
+- It learned the annotators' convention: neutral predictions fell from 203 to 1. With 8x oversampling it still
+  never gets a neutral right (dev has only 15). Neutral is the open problem; test has 431 neutral tweets.
+- Slower than base (6.58 vs 11.96 ex/s): the unmerged adapter adds extra matmuls per layer in HF generate.
+  Merging (or vLLM's LoRA kernels) should remove most of this; measure in Stage 8/10.
+- W&B run shows "Crashed": notebook never called wandb.finish(), so the run was left open when the Colab
+  runtime stopped. Logged data is kept. Added wandb.finish() to the notebook.

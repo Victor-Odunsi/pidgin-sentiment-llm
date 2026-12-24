@@ -1,0 +1,62 @@
+{
+  "n": 794,
+  "accuracy": 0.7229,
+  "macro_f1": 0.4648,
+  "valid_json_rate": 1.0,
+  "per_class": {
+    "negative": {
+      "precision": 0.7828,
+      "recall": 0.8085,
+      "f1": 0.7954,
+      "support": 517
+    },
+    "positive": {
+      "precision": 0.6023,
+      "recall": 0.5954,
+      "f1": 0.5988,
+      "support": 262
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 15
+    }
+  },
+  "confusion": {
+    "rows_true": [
+      "negative",
+      "positive",
+      "neutral"
+    ],
+    "cols_pred": [
+      "negative",
+      "positive",
+      "neutral",
+      "invalid"
+    ],
+    "matrix": [
+      [
+        418,
+        98,
+        1,
+        0
+      ],
+      [
+        106,
+        156,
+        0,
+        0
+      ],
+      [
+        10,
+        5,
+        0,
+        0
+      ]
+    ]
+  },
+  "system": "qwen3_4b_qlora_r16",
+  "seconds": 120.6,
+  "examples_per_second": 6.58
+}
